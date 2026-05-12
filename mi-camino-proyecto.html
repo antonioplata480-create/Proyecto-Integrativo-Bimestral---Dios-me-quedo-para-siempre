@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi Camino – ¿Tiene Dios un lugar en mi historia?</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #1a1f3c;
+    --navy-light: #252b4a;
+    --gold: #c9973a;
+    --gold-light: #e8b85a;
+    --cream: #f7f3ed;
+    --cream-dark: #ede6db;
+    --text-dark: #1e1c1a;
+    --text-mid: #4a4540;
+    --text-light: #7a736a;
+    --white: #ffffff;
+    --section-gap: 100px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    line-height: 1.8;
+    font-size: 17px;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--navy);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+  }
+  nav .brand {
+    color: var(--gold); font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; font-style: italic; letter-spacing: 0.02em;
+  }
+  nav ul { list-style: none; display: flex; gap: 1.5rem; }
+  nav ul a {
+    color: rgba(255,255,255,0.7); text-decoration: none;
+    font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em;
+    transition: color 0.2s;
+  }
+  nav ul a:hover { color: var(--gold-light); }
+
+  /* HERO */
+  .hero {
+    background: var(--navy);
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    padding: 4rem 2rem;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 60% 40%, rgba(201,151,58,0.12) 0%, transparent 60%),
+                radial-gradient(ellipse at 20% 80%, rgba(201,151,58,0.07) 0%, transparent 50%);
+    pointer-events: none;
+  }
+  .hero-tag {
+    display: inline-block;
+    border: 1px solid rgba(201,151,58,0.5);
+    color: var(--gold); font-size: 0.75rem;
+    text-transform: uppercase; letter-spacing: 0.2em;
+    padding: 0.4rem 1.2rem; border-radius: 2rem;
+    margin-bottom: 2rem;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 6vw, 4.5rem);
+    color: var(--white); font-weight: 400;
+    line-height: 1.2; max-width: 800px;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 em { color: var(--gold-light); font-style: italic; }
+  .hero p {
+    color: rgba(255,255,255,0.65); font-size: 1.1rem;
+    max-width: 560px; font-weight: 300; margin-bottom: 3rem;
+  }
+  .hero-steps {
+    display: flex; gap: 0.5rem; align-items: center;
+    color: rgba(255,255,255,0.4); font-size: 0.85rem;
+  }
+  .hero-steps span { color: var(--gold); }
+  .hero-steps .dot { width: 4px; height: 4px; border-radius: 50%; background: rgba(255,255,255,0.2); }
+  .scroll-hint {
+    position: absolute; bottom: 2.5rem;
+    color: rgba(255,255,255,0.4); font-size: 0.78rem;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+  }
+  .scroll-hint::after {
+    content: '';
+    width: 1px; height: 40px;
+    background: linear-gradient(to bottom, rgba(201,151,58,0.6), transparent);
+  }
+
+  /* SECTIONS */
+  section { padding: var(--section-gap) 2rem; }
+  .container { max-width: 820px; margin: 0 auto; }
+  .container-wide { max-width: 1000px; margin: 0 auto; }
+
+  /* Section header */
+  .section-header { margin-bottom: 3rem; }
+  .section-number {
+    display: block; font-size: 0.75rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.2em;
+    color: var(--gold); margin-bottom: 0.75rem;
+  }
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 400; line-height: 1.2;
+    color: var(--navy);
+  }
+  .section-header h2 em { color: var(--gold); font-style: italic; }
+  .divider {
+    width: 50px; height: 2px;
+    background: var(--gold); margin-top: 1.2rem;
+  }
+
+  /* Alternating section backgrounds */
+  section:nth-child(even) { background: var(--cream-dark); }
+  section:nth-child(odd) { background: var(--cream); }
+  section.dark { background: var(--navy); }
+  section.dark .section-header h2 { color: var(--white); }
+  section.dark p { color: rgba(255,255,255,0.75); }
+
+  p { margin-bottom: 1.2rem; color: var(--text-mid); }
+  p:last-child { margin-bottom: 0; }
+
+  /* Pullquote */
+  .pullquote {
+    border-left: 3px solid var(--gold);
+    padding: 1rem 1.5rem 1rem 2rem;
+    margin: 2.5rem 0;
+    background: rgba(201,151,58,0.06);
+    border-radius: 0 8px 8px 0;
+  }
+  .pullquote p {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; font-style: italic;
+    color: var(--navy); margin: 0;
+    line-height: 1.6;
+  }
+  .pullquote cite {
+    display: block; margin-top: 0.8rem;
+    font-size: 0.82rem; font-style: normal;
+    color: var(--gold); letter-spacing: 0.05em;
+    text-transform: uppercase; font-weight: 700;
+    font-family: 'Lato', sans-serif;
+  }
+
+  /* Cards grid */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem; margin-top: 2.5rem;
+  }
+  .card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 1.8rem 1.5rem;
+    box-shadow: 0 2px 20px rgba(26,31,60,0.07);
+    border-top: 3px solid var(--gold);
+  }
+  .card-icon {
+    font-size: 1.8rem; margin-bottom: 1rem;
+  }
+  .card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; font-weight: 700;
+    color: var(--navy); margin-bottom: 0.7rem;
+  }
+  .card p { font-size: 0.92rem; color: var(--text-light); margin: 0; }
+
+  /* Process steps */
+  .steps { display: flex; flex-direction: column; gap: 0; margin-top: 2rem; }
+  .step {
+    display: flex; gap: 2rem; align-items: flex-start;
+    padding: 2rem 0;
+    border-bottom: 1px solid var(--cream-dark);
+  }
+  .step:last-child { border-bottom: none; }
+  .step-num {
+    flex-shrink: 0;
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    background: var(--navy); color: var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; font-weight: 700;
+  }
+  .step-content h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; color: var(--navy);
+    margin-bottom: 0.5rem;
+  }
+  .step-content p { font-size: 0.95rem; margin: 0; }
+
+  /* Two-column layout */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem; align-items: start;
+    margin-top: 2rem;
+  }
+  @media (max-width: 640px) {
+    .two-col { grid-template-columns: 1fr; gap: 1.5rem; }
+    nav ul { display: none; }
+  }
+
+  /* Pascal table */
+  .pascal-table {
+    width: 100%; border-collapse: collapse;
+    margin: 2rem 0; font-size: 0.95rem;
+  }
+  .pascal-table th {
+    background: var(--navy); color: var(--gold);
+    padding: 0.9rem 1.2rem; text-align: left;
+    font-weight: 700; text-transform: uppercase;
+    font-size: 0.75rem; letter-spacing: 0.1em;
+  }
+  .pascal-table td {
+    padding: 0.9rem 1.2rem;
+    border-bottom: 1px solid var(--cream-dark);
+    color: var(--text-mid);
+  }
+  .pascal-table tr:nth-child(even) td { background: rgba(201,151,58,0.05); }
+  .win { color: #2a7a4b; font-weight: 700; }
+  .loss { color: #a33; font-weight: 700; }
+
+  /* Stance / final section */
+  .stance-box {
+    background: var(--navy);
+    border-radius: 16px;
+    padding: 3rem;
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .stance-box::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at center, rgba(201,151,58,0.15), transparent 65%);
+  }
+  .stance-box h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; color: var(--white);
+    margin-bottom: 1.5rem; position: relative;
+  }
+  .stance-box p {
+    color: rgba(255,255,255,0.75);
+    max-width: 580px; margin: 0 auto 1.2rem;
+    position: relative;
+  }
+
+  /* Meta-reflection */
+  .meta-item {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 1.8rem 2rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 1px 12px rgba(26,31,60,0.06);
+  }
+  .meta-item .q {
+    font-size: 0.75rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.15em;
+    color: var(--gold); margin-bottom: 0.7rem;
+  }
+  .meta-item p { color: var(--text-mid); margin: 0; font-size: 0.97rem; }
+
+  /* Footer */
+  footer {
+    background: var(--navy);
+    color: rgba(255,255,255,0.45);
+    text-align: center;
+    padding: 2.5rem 1rem;
+    font-size: 0.85rem;
+  }
+  footer strong { color: var(--gold); }
+
+  /* Highlight text */
+  .highlight { color: var(--gold); font-weight: 700; }
+</style>
+</head>
+<body>
+
+<!-- NAVEGACIÓN -->
+<nav>
+  <span class="brand">Mi Camino &mdash; ¿Dios se queda?</span>
+  <ul>
+    <li><a href="#sed">La Sed</a></li>
+    <li><a href="#fe">Fe &amp; Esperanza</a></li>
+    <li><a href="#pascal">Pascal</a></li>
+    <li><a href="#pascua">Pascua</a></li>
+    <li><a href="#moda">¿De moda?</a></li>
+    <li><a href="#postura">Mi Postura</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <span class="hero-tag">Proyecto Final · Religión</span>
+  <h1>¿Tiene Dios un lugar<br>en <em>mi historia</em>?</h1>
+  <p>Un recorrido honesto por la búsqueda de sentido, las preguntas incómodas y las decisiones que cambian la vida.</p>
+  <div class="hero-steps">
+    <span>Búsqueda</span>
+    <div class="dot"></div>
+    <span>Decisión</span>
+    <div class="dot"></div>
+    <span>Transformación</span>
+    <div class="dot"></div>
+    <span>Postura</span>
+  </div>
+  <div class="scroll-hint">Descubrir</div>
+</header>
+
+<!-- SECCIÓN 1: SED DE FELICIDAD -->
+<section id="sed">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-number">01 &mdash; El Punto de Partida</span>
+      <h2>La Sed de <em>Felicidad</em></h2>
+      <div class="divider"></div>
+    </div>
+
+    <p>Todo comienza con una sensación que es difícil nombrar pero imposible ignorar: una especie de hambre que no se sacia con nada concreto. Puedes tener amigos, logros, distracciones… y aún así sentir que algo falta. Esa incomodidad, lejos de ser un defecto, es la señal de partida.</p>
+
+    <div class="pullquote">
+      <p>"Nos hiciste para Ti, y nuestro corazón está inquieto hasta que descanse en Ti."</p>
+      <cite>San Agustín</cite>
+    </div>
+
+    <p>Reflexionar sobre esta "sed" fue incómodo al principio, porque reconocerla obliga a preguntarse cosas que normalmente evitamos: ¿Para qué estoy aquí? ¿Qué es lo que realmente busco detrás de cada cosa que hago? La felicidad que todos perseguimos no es un capricho superficial; es una pista sobre algo más profundo.</p>
+
+    <p>La cultura actual ofrece mil atajos para callar esa sed: redes sociales, consumo, el ruido constante. Pero cada vez que el ruido para, la pregunta regresa. Eso me hizo pensar que quizás la sed en sí misma tiene un propósito: orientarme hacia algo que sí puede llenarla.</p>
+
+    <div class="cards">
+      <div class="card">
+        <div class="card-icon">🔍</div>
+        <h3>La pregunta que molesta</h3>
+        <p>"¿Esto es todo?" — la pregunta que aparece cuando todo debería ir bien y algo aún falta.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">💭</div>
+        <h3>Los atajos falsos</h3>
+        <p>Notificaciones, éxito, aprobación ajena. Funcionan un rato, pero la sed regresa más intensa.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">✨</div>
+        <h3>La sed como brújula</h3>
+        <p>Quizás no estoy roto por tener esta inquietud. Quizás la inquietud es la dirección correcta.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECCIÓN 2: FE Y ESPERANZA -->
+<section id="fe">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-number">02 &mdash; Los Motores del Cambio</span>
+      <h2>La Fe y la Esperanza como<br><em>Motores</em></h2>
+      <div class="divider"></div>
+    </div>
+
+    <div class="two-col">
+      <div>
+        <p>Durante mucho tiempo entendí la fe como creer algo sin pruebas —una especie de ingenuidad organizada. Pero estudiar este tema me mostró algo diferente: la fe es una <span class="highlight">decisión activa de confiar</span> en algo o alguien más grande que lo que puedo controlar.</p>
+        <p>La esperanza tampoco es simple optimismo. Es la convicción de que existe un horizonte hacia el que vale la pena caminar, incluso cuando el camino está oscuro. Sin esperanza, el presente se vuelve un peso insoportable.</p>
+      </div>
+      <div>
+        <div class="pullquote">
+          <p>"La fe no elimina las preguntas, pero las convierte en un camino en lugar de un muro."</p>
+        </div>
+        <p>Lo que me sacudió fue darme cuenta de que todo ser humano vive de la fe en algo: en que mañana valdrá la pena levantarse, en que las personas cercanas son confiables, en que el esfuerzo tiene sentido. La fe en Dios es entonces no tan diferente —es decidir en quién anclar esa confianza.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECCIÓN 3: PASCAL -->
+<section id="pascal">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-number">03 &mdash; La Decisión Inteligente</span>
+      <h2>La Apuesta de <em>Pascal</em></h2>
+      <div class="divider"></div>
+    </div>
+
+    <p>Blaise Pascal, matemático y filósofo del siglo XVII, planteó un argumento que me resultó sorprendentemente moderno: frente a la pregunta de si Dios existe o no, cualquiera que tome una postura está apostando. No decidir también es decidir.</p>
+
+    <table class="pascal-table">
+      <thead>
+        <tr>
+          <th>Decisión</th>
+          <th>Si Dios existe</th>
+          <th>Si Dios no existe</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Vivo como si Dios existiera</strong></td>
+          <td class="win">Ganancia infinita (sentido, eternidad)</td>
+          <td>Pierdo poco (algunas comodidades)</td>
+        </tr>
+        <tr>
+          <td><strong>Vivo como si Dios no existiera</strong></td>
+          <td class="loss">Pierdo todo (la posibilidad de algo infinito)</td>
+          <td>No gano ni pierdo nada</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>Al principio pensé que era un razonamiento demasiado frío —como si la fe fuera solo un cálculo. Pero lo que Pascal realmente argumenta es que creer en Dios no es ilógico: es la decisión que maximiza las posibilidades de vivir con sentido pleno. La fe no es creer algo absurdo; es apostar por la mayor apuesta disponible.</p>
+
+    <div class="pullquote">
+      <p>"Si ganas, ganas todo. Si pierdes, no pierdes nada. Apuesta entonces a que Dios existe."</p>
+      <cite>Blaise Pascal &mdash; Pensamientos</cite>
+    </div>
+
+    <p>Lo que más me impactó de este tema fue reconocer que <span class="highlight">la indiferencia también es una apuesta</span>: elegir no decidir es apostar a que no hay nada. Eso me obligó a ser más honesto sobre mis propias suposiciones.</p>
+  </div>
+</section>
+
+<!-- SECCIÓN 4: PASCUA -->
+<section id="pascua">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-number">04 &mdash; El Paso Decisivo</span>
+      <h2>La Pascua: Mi <em>Paso Personal</em></h2>
+      <div class="divider"></div>
+    </div>
+
+    <p>La Pascua no es solo un evento histórico o una fecha del calendario. Es una estructura: algo muere para que algo nuevo nazca. Esa lógica, que en Jesús es literal, en la vida de cada persona se repite constantemente.</p>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h3>El Viernes: Lo que tiene que morir</h3>
+          <p>En mi camino, "el viernes" es reconocer aquello que me ata: el miedo a ser vulnerable, la necesidad constante de aprobación, vivir en piloto automático sin preguntarme el porqué de mis decisiones.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h3>El Sábado: El silencio incómodo</h3>
+          <p>Entre reconocer el problema y encontrar la salida, hay un espacio de incertidumbre. Este semestre me enseñó a sostener ese silencio sin huir hacia las distracciones.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h3>El Domingo: Lo nuevo que surge</h3>
+          <p>No es que todo se resuelva de golpe. Pero hay una diferencia real entre vivir con preguntas que me paralizan y vivir con preguntas que me orientan. Ese es el "domingo" que empiezo a reconocer.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="pullquote">
+      <p>"La Pascua no es el final de una historia. Es el comienzo de la única historia que de verdad importa."</p>
+    </div>
+  </div>
+</section>
+
+<!-- SECCIÓN 5: ¿DIOS ESTÁ DE MODA? -->
+<section id="moda">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-number">05 &mdash; La Pregunta Incómoda</span>
+      <h2>¿Dios está <em>de moda</em>?</h2>
+      <div class="divider"></div>
+    </div>
+
+    <p>Este fue el tema que más me incomodó. En un mundo donde todo se convierte en tendencia, la espiritualidad no es la excepción: hay cristales, rituales, frases motivacionales con nombre de Dios, y una versión de fe que básicamente dice "sé feliz y positivo".</p>
+
+    <p>La pregunta que me hice fue honesta: ¿estoy reflexionando sobre Dios porque genuinamente me lo pregunto, o porque es lo que toca en clase? Y la respuesta me sorprendió: hay partes de esta búsqueda que sí son auténticas, y partes que son puro reflejo social.</p>
+
+    <div class="cards">
+      <div class="card">
+        <div class="card-icon">📱</div>
+        <h3>Fe de consumo</h3>
+        <p>Una fe que sirve para sentirme bien, sin compromiso ni incomodidad. Cómoda, ligera, intercambiable.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">⚓</div>
+        <h3>Fe de raíz</h3>
+        <p>Una fe que cuestiona, que exige, que no desaparece cuando las cosas van bien o cuando está de moda.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🪞</div>
+        <h3>La pregunta real</h3>
+        <p>¿Qué tipo de fe —si es que alguna— quiero que guíe mis decisiones concretas, no solo mis estados de ánimo?</p>
+      </div>
+    </div>
+
+    <p style="margin-top: 2rem;">Distinguir entre estas dos versiones de fe fue uno de los ejercicios más importantes del semestre. Me di cuenta de que una fe auténtica no huye de las preguntas difíciles: las necesita.</p>
+  </div>
+</section>
+
+<!-- SECCIÓN 6: POSTURA PERSONAL -->
+<section id="postura" style="background: var(--cream-dark); padding: var(--section-gap) 2rem;">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-number">06 &mdash; Mi Respuesta</span>
+      <h2>¿Dios se queda en <em>mi vida</em>?</h2>
+      <div class="divider"></div>
+    </div>
+
+    <div class="stance-box">
+      <h2>Mi postura: Sí, pero diferente</h2>
+      <p>No puedo decir que todo quedó resuelto ni que tengo certezas absolutas. Pero sí puedo decir que después de este recorrido, la pregunta por Dios dejó de ser abstracta.</p>
+      <p>Lo que descubrí es que la sed de la que hablamos al inicio —esa inquietud que ninguna cosa concreta logra callar— sigue ahí. Y la única hipótesis que la explica de forma coherente es que está orientada hacia algo más grande.</p>
+      <p>No elijo creer por miedo, ni por costumbre, ni porque está de moda. Elijo seguir la búsqueda porque es la apuesta más honesta que puedo hacer con mi propia vida. Y eso, aunque sea provisional, ya es una postura real.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SECCIÓN 7: REFLEXIÓN FINAL -->
+<section id="reflexion">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-number">07 &mdash; Metacognición</span>
+      <h2>Reflexión <em>Final</em></h2>
+      <div class="divider"></div>
+    </div>
+
+    <div class="meta-item">
+      <div class="q">¿Por qué elegí este formato?</div>
+      <p>Elegí la página web porque me permite organizar el proceso de forma clara y navegable: cada sección es un paso del camino, y el usuario (o lector) puede seguirlo en orden o saltar a lo que más le llame la atención. Me pareció una forma honesta de mostrar que este proceso no es lineal —tiene entradas, vueltas y salidas— pero tiene coherencia.</p>
+    </div>
+
+    <div class="meta-item">
+      <div class="q">¿Qué me permitió expresar mejor sobre mi aprendizaje?</div>
+      <p>El formato web me obligó a ser concreto: no podía limitarme a copiar información, tenía que sintetizar lo que cada tema significó para mí. La estructura de "proceso" (búsqueda → decisión → transformación → postura) me ayudó a ver que los temas del semestre no son temas sueltos, sino eslabones de una misma cadena. Eso fue quizás el aprendizaje más valioso: ver la conexión.</p>
+    </div>
+
+    <div class="meta-item">
+      <div class="q">¿Qué hubiera hecho distinto?</div>
+      <p>Me hubiera dado más tiempo para la sección de la postura personal. Es la parte más difícil y la que más riesgo implica, porque exige ser verdaderamente honesto en lugar de decir lo que suena bien. Si lo repitiera, empezaría por escribir esa sección antes que cualquier otra, y dejaría que las demás la alimentaran.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p><strong>Proyecto Final de Religión</strong> &mdash; ¿Tiene Dios un lugar en mi historia?</p>
+  <p style="margin-top: 0.5rem;">Recorrido personal a través de la sed de felicidad, la fe, Pascal, la Pascua y la pregunta que no cierra.</p>
+</footer>
+
+</body>
+</html>
